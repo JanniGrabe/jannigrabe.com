@@ -16,6 +16,6 @@ export const SITE = {
 export const LINKS = {
 	calendar: 'https://cal.eu/jannigrabe',
 	x: 'https://x.com/jannigrabe',
-	linkedin: 'https://linkedin.com/jannigrabe',
+	linkedin: 'https://linkedin.com/in/jannigrabe',
 	github: 'https://github.com/jannigrabe'
 } as const;
