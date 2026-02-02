@@ -1,0 +1,27 @@
+---
+import { SITE, LINKS } from '../consts';
+
+const person = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	name: SITE.name,
+	alternateName: SITE.handle,
+	url: SITE.url,
+	image: `${SITE.url}${SITE.image.profile}`,
+	sameAs: [LINKS.github, LINKS.linkedin, LINKS.x],
+	jobTitle: 'Software Developer',
+	knowsAbout: ['Web Development', 'Laravel', 'Vue.js', 'TypeScript', 'Performance', 'UX']
+};
+
+const website = {
+	'@context': 'https://schema.org',
+	'@type': 'WebSite',
+	name: SITE.name,
+	url: SITE.url,
+	inLanguage: SITE.locale
+};
+---
+
+<script type="application/ld+json">
+	{JSON.stringify([website, person])}
+</script>

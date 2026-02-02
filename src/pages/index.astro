@@ -1,17 +1,121 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, LINKS } from '../consts';
+import IconGithub from '../components/IconGithub.astro';
+import IconLinkedIn from '../components/IconLinkedIn.astro';
+import IconX from '../components/IconX.astro';
 
+const title = `${SITE.name} (${SITE.handle}) — ${SITE.role}`;
+const description = SITE.description;
+const canonical = SITE.url;
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title={title} description={description} canonical={canonical}>
+	<section class="grid items-center gap-10 pb-14 pt-6 md:grid-cols-[1fr_auto]">
+		<div class="space-y-6">
+			<h1 class="text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
+				{SITE.name}
+			</h1>
+
+			<p class="-mt-3 text-sm font-medium tracking-wide text-[rgb(var(--accent))]">
+				@jannigrabe
+			</p>
+
+			<p class="text-pretty text-lg text-[rgb(var(--muted))]">
+				{SITE.role}
+			</p>
+
+			<p class="text-pretty leading-relaxed text-[rgb(var(--muted))]">
+				My name is Jan-Niklas, I&apos;m a software engineer specializing in web development with
+				Laravel and Vue.js. I build modern, performant websites and applications, focusing
+				on clean code, solid architecture, and great user experiences. Whether it&apos;s
+				crafting robust backends with Laravel or creating responsive, interactive frontends
+				with Vue.js, I enjoy turning ideas into reliable digital products.
+			</p>
+		</div>
+
+		<div class="justify-self-center md:justify-self-end">
+			<div class="relative">
+				<div class="absolute -inset-6 rounded-[2rem] blur-2xl" style="background: var(--accent-glow);" />
+				<img
+					src={SITE.image.profile}
+					width="320"
+					height="320"
+					alt={SITE.image.alt}
+					class="relative h-56 w-56 rounded-[2rem] border border-black/[var(--border-alpha)] object-cover shadow-lg shadow-black/15 sm:h-64 sm:w-64"
+					loading="eager"
+					fetchpriority="high"
+				/>
+			</div>
+		</div>
+	</section>
+
+	<section class="grid gap-4 rounded-2xl border border-black/[var(--border-alpha)] bg-black/[var(--card-alpha)] p-6">
+		<h2 class="text-lg font-semibold">What I work with</h2>
+		<ul class="flex flex-wrap gap-2 text-sm text-[rgb(var(--muted))]">
+			<li class="rounded-full border border-black/[var(--border-alpha)] bg-black/[var(--card-alpha)] px-3 py-1">Laravel</li>
+			<li class="rounded-full border border-black/[var(--border-alpha)] bg-black/[var(--card-alpha)] px-3 py-1">Vue.js</li>
+			<li class="rounded-full border border-black/[var(--border-alpha)] bg-black/[var(--card-alpha)] px-3 py-1">TypeScript</li>
+			<li class="rounded-full border border-black/[var(--border-alpha)] bg-black/[var(--card-alpha)] px-3 py-1">REST APIs</li>
+			<li class="rounded-full border border-black/[var(--border-alpha)] bg-black/[var(--card-alpha)] px-3 py-1">Testing</li>
+			<li class="rounded-full border border-black/[var(--border-alpha)] bg-black/[var(--card-alpha)] px-3 py-1">Git</li>
+			<li class="rounded-full border border-black/[var(--border-alpha)] bg-black/[var(--card-alpha)] px-3 py-1">Docker</li>
+			<li class="rounded-full border border-black/[var(--border-alpha)] bg-black/[var(--card-alpha)] px-3 py-1">Tailwind</li>
+			<li class="rounded-full border border-black/[var(--border-alpha)] bg-black/[var(--card-alpha)] px-3 py-1">PestPHP</li>
+			<li class="rounded-full border border-black/[var(--border-alpha)] bg-black/[var(--card-alpha)] px-3 py-1">NativePHP</li>
+		</ul>
+	</section>
+
+	<section class="py-16">
+		<div class="grid gap-3">
+			<h2 class="text-2xl font-semibold tracking-tight">Let&apos;s talk</h2>
+			<p class="max-w-2xl text-[rgb(var(--muted))]">
+				Got a project in mind? Schedule a free call directly on my calendar.
+			</p>
+
+			<div class="flex flex-wrap items-center gap-3">
+				<a
+					href={LINKS.calendar}
+					target="_blank"
+					rel="noreferrer"
+					class="relative inline-flex items-center justify-center overflow-hidden rounded-lg px-4 py-2 text-sm font-semibold"
+					style={`background: var(--accent-gradient); color: rgb(var(--accent-ink)); box-shadow: 0 12px 32px var(--accent-glow);`}
+				>
+					<span class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200 hover:opacity-100" style="background: linear-gradient(135deg, rgba(255,255,255,0.22), transparent 55%);"></span>
+					<span class="relative">Open calendar</span>
+				</a>
+
+				<a
+					class="inline-flex items-center justify-center rounded-lg border border-black/[var(--border-alpha)] bg-black/[var(--card-alpha)] p-2 text-[rgb(var(--muted))] hover:text-[rgb(var(--fg))]"
+					href={LINKS.x}
+					target="_blank"
+					rel="noreferrer"
+					aria-label="X"
+					title="X"
+				>
+					<IconX class="h-5 w-5" />
+				</a>
+				<a
+					class="inline-flex items-center justify-center rounded-lg border border-black/[var(--border-alpha)] bg-black/[var(--card-alpha)] p-2 text-[rgb(var(--muted))] hover:text-[rgb(var(--fg))]"
+					href={LINKS.linkedin}
+					target="_blank"
+					rel="noreferrer"
+					aria-label="LinkedIn"
+					title="LinkedIn"
+				>
+					<IconLinkedIn class="h-5 w-5" />
+				</a>
+				<a
+					class="inline-flex items-center justify-center rounded-lg border border-black/[var(--border-alpha)] bg-black/[var(--card-alpha)] p-2 text-[rgb(var(--muted))] hover:text-[rgb(var(--fg))]"
+					href={LINKS.github}
+					target="_blank"
+					rel="noreferrer"
+					aria-label="GitHub"
+					title="GitHub"
+				>
+					<IconGithub class="h-5 w-5" />
+				</a>
+			</div>
+		</div>
+	</section>
+</BaseLayout>

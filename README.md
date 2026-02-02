@@ -1,43 +1,42 @@
-# Astro Starter Kit: Minimal
+# jannigrabe.com
+
+Personal developer portfolio built with **Astro** + **Tailwind CSS**.
+
+## Features
+
+- Minimal, responsive portfolio layout
+- SEO: title/description, canonical, Open Graph + Twitter meta, JSON-LD (`Person` + `WebSite`)
+- Automatic **light/dark** theme via `prefers-color-scheme`
+- Social icons + calendar CTA
+
+## Getting started
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Then open:
 
-## 🚀 Project Structure
+- http://localhost:4321
 
-Inside of your Astro project, you'll see the following folders and files:
+## Build
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```sh
+npm run build
+npm run preview
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Editing content
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- Main page: `src/pages/index.astro`
+- Site metadata + links: `src/consts.ts`
+- Global layout (SEO + structure): `src/layouts/BaseLayout.astro`
+- Global styling + theme variables: `src/styles/global.css`
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Assets
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- Profile image (used on the homepage):
+  - Source: `public/jan-niklas-grabe.jpg`
+  - Optimized: `public/jan-niklas-grabe.webp`
+- Favicons live in `public/` (`favicon.svg`, `favicon.ico`, `favicon.png`).
